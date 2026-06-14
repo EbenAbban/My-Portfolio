@@ -1,0 +1,81 @@
+#about {
+  padding: 7rem 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-left .section-title { margin-bottom: 0; }
+
+/* card */
+.about-card {
+  display: flex; gap: 2rem; align-items: flex-start;
+  padding: 2rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+/* avatar */
+.about-avatar { flex-shrink: 0; position: relative; }
+.avatar-ring {
+  width: 90px; height: 90px; border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: var(--grad) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out; mask-composite: exclude;
+  position: absolute; inset: 0;
+  animation: spin 10s linear infinite;
+}
+.avatar-core {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(201,168,76,.05));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.1rem; font-weight: 700; color: var(--gold);
+}
+.avatar-photo {
+  object-fit: cover; object-position: top center;
+  border: 2px solid rgba(201,168,76,.3);
+}
+
+.about-body p {
+  color: var(--muted); margin-bottom: .9rem; font-size: .97rem;
+}
+.about-body p:last-child { margin-bottom: 0; }
+.about-body strong { color: var(--white); }
+
+/* facts row */
+.about-facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+}
+.fact-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.4rem 1rem;
+  text-align: center; transition: border-color .25s, transform .25s;
+}
+.fact-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.fact-value {
+  display: block; font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+  background: var(--grad-text);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.fact-label {
+  display: block; font-size: .78rem; color: var(--muted);
+  margin-top: .3rem; letter-spacing: .04em;
+}
+
+@media (max-width: 900px) {
+  .about-container { grid-template-columns: 1fr; }
+  .about-facts { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .about-card { flex-direction: column; }
+  .about-facts { grid-template-columns: repeat(2, 1fr); }
+}
